@@ -1,0 +1,218 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.flower-option-card {
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.flower-option-card:hover {
+    transform: translateY(-.2rem);
+}
+
+.flower-option-card.is-selected {
+    animation: flower-select .25s ease-out;
+}
+
+.wrap-option-card {
+    cursor: pointer;
+    transition: transform .3s ease, outline-color .25s ease;
+}
+
+.wrap-option-card:hover {
+    transform: translateY(-.6rem) scale(1.07);
+}
+
+.wrap-option-card.is-selected {
+    animation: wrap-select .45s ease-out;
+    outline: .2rem solid var(--bs-success);
+    outline-offset: .2rem;
+}
+
+.bouquet-preview {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 38rem, calc(100vh - 18.5rem));
+    aspect-ratio: 1;
+}
+
+.bouquet-wrap-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.16);
+}
+
+.bouquet-flower-layer {
+    position: absolute;
+    z-index: 2;
+    top: 23%;
+    width: 16%;
+    height: 30%;
+    object-fit: contain;
+    transform-origin: 50% 80%;
+    filter: drop-shadow(0 .25rem .25rem rgb(0 0 0 / .18));
+}
+
+.bouquet-flowers--1 .bouquet-flower-layer--0 {
+    top: 20%;
+    left: 35%;
+    width: 30%;
+    height: 38%;
+    transform: rotate(-4deg);
+}
+
+.bouquet-flowers--2 .bouquet-flower-layer--0 {
+    left: 24%;
+    width: 26%;
+    height: 34%;
+    transform: rotate(-6deg);
+}
+
+.bouquet-flowers--2 .bouquet-flower-layer--1 {
+    left: 50%;
+    width: 26%;
+    height: 34%;
+    transform: rotate(6deg);
+}
+
+.bouquet-flowers--3 .bouquet-flower-layer--0 {
+    left: 17%;
+    width: 22%;
+    height: 33%;
+    transform: rotate(-6deg);
+}
+
+.bouquet-flowers--3 .bouquet-flower-layer--1 {
+    left: 39%;
+    width: 22%;
+    height: 33%;
+}
+
+.bouquet-flowers--3 .bouquet-flower-layer--2 {
+    left: 61%;
+    width: 22%;
+    height: 33%;
+    transform: rotate(6deg);
+}
+
+.bouquet-flowers--4 .bouquet-flower-layer--0 {
+    left: 12%;
+    width: 19%;
+    height: 31%;
+    transform: rotate(-7deg);
+}
+
+.bouquet-flowers--4 .bouquet-flower-layer--1 {
+    left: 32%;
+    width: 19%;
+    height: 31%;
+    transform: rotate(-2deg);
+}
+
+.bouquet-flowers--4 .bouquet-flower-layer--2 {
+    left: 52%;
+    width: 19%;
+    height: 31%;
+    transform: rotate(2deg);
+}
+
+.bouquet-flowers--4 .bouquet-flower-layer--3 {
+    left: 72%;
+    width: 19%;
+    height: 31%;
+    transform: rotate(7deg);
+}
+
+.bouquet-flowers--5 .bouquet-flower-layer--0 {
+    top: 8%;
+    left: 39%;
+    width: 22%;
+    height: 31%;
+    transform: rotate(-3deg);
+}
+
+.bouquet-flowers--5 .bouquet-flower-layer--1 {
+    top: 25%;
+    left: 27%;
+    width: 22%;
+    height: 31%;
+    transform: rotate(-6deg);
+}
+
+.bouquet-flowers--5 .bouquet-flower-layer--2 {
+    top: 25%;
+    left: 51%;
+    width: 22%;
+    height: 31%;
+    transform: rotate(6deg);
+}
+
+.bouquet-flowers--5 .bouquet-flower-layer--3 {
+    top: 42%;
+    left: 27%;
+    width: 22%;
+    height: 31%;
+    transform: rotate(-6deg);
+}
+
+.bouquet-flowers--5 .bouquet-flower-layer--4 {
+    top: 42%;
+    left: 51%;
+    width: 22%;
+    height: 31%;
+    transform: rotate(6deg);
+}
+
+.flower-choice-input:focus-visible + .flower-option-card {
+    outline: .2rem solid var(--bs-success);
+    outline-offset: .2rem;
+}
+
+@keyframes flower-select {
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes wrap-select {
+    0% {
+        transform: scale(.96);
+    }
+
+    55% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flower-option-card {
+        transition: none;
+    }
+
+    .flower-option-card.is-selected {
+        animation: none;
+    }
+
+    .wrap-option-card {
+        transition: none;
+    }
+
+    .wrap-option-card.is-selected {
+        animation: none;
+    }
+}
